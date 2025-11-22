@@ -1,4 +1,4 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
+// TODO Implement this library.// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format width=80
 
 // **************************************************************************
@@ -12,6 +12,7 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:movies_app/core/di/register_module.dart' as _i114;
 import 'package:movies_app/features/home_screen/tabs/HomeTab/api/Api_manger.dart'
     as _i749;
 import 'package:movies_app/features/home_screen/tabs/HomeTab/data/data_source/movies_data_source.dart'
@@ -42,7 +43,9 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final registerModule = _$RegisterModule();
     gh.singleton<_i749.ApiManagerHomeTab>(() => _i749.ApiManagerHomeTab());
+    gh.lazySingleton<_i361.Dio>(() => registerModule.dio);
     gh.factory<_i325.MoviesDataSource>(
       () => _i916.MoviesDataSourceImpl(gh<_i749.ApiManagerHomeTab>()),
     );
@@ -66,3 +69,5 @@ extension GetItInjectableX on _i174.GetIt {
     return this;
   }
 }
+
+class _$RegisterModule extends _i114.RegisterModule {}

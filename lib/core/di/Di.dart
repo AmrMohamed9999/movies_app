@@ -1,14 +1,11 @@
-import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
-import 'di.config.dart';
+
+import 'Di.config.dart';
 
 final getIt = GetIt.instance;
 
-@injectableInit
+@InjectableInit()
 Future<void> configureDependencies() async {
-  // Register Dio manually before running generated code
-  getIt.registerLazySingleton<Dio>(() => Dio());
-
-  getIt.init();
+  await getIt.init(); // init() هي التي سيولدها injectable داخل di.config.g.dart
 }
